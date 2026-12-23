@@ -1,0 +1,121 @@
+Gemini App | analysis output as reported, without independent numerical replication.
+The airbag diagnostic tests the 0.50 threshold. Its console label was clarified in analyze.py.
+
+=== 0. BENCHMARK UNDERREPORTING ADJUSTMENT RATIO CHECK ===
+Benchmark Comparison  Any-injury-reported  Any-injury-reported (Observed, Dynamic)  obs_to_adjusted_ratio
+County Name
+Bexar                            4.896100                                 3.344061               0.683005
+Dallas                          11.591595                                 7.917996               0.683081
+Davidson                        14.106138                                 9.653028               0.684314
+Harris                           7.568706                                 5.170536               0.683147
+Miami-Dade                      17.131322                                11.696220               0.682739
+Orange                           9.381163                                 6.404165               0.682662
+
+=== 1. CSV3 LEAVE-ONE-MARKET-OUT (LOMO) EXACT POISSON TEST ===
+
+Benchmark Comparison: Any-injury-reported (Observed, Dynamic)
+All 6 Combined: k=5, E=44.186005003336, Point=0.11315800, Cond_UB95=0.23792680
+Omitted_County Hub_Market_Label  Pooled5_k  Pooled5_E  Point_Ratio  Poisson_Mean_UB95  Cond_UB95_Ratio  Cond_UB975_Ratio  Bonf6_UB95_Ratio
+Bexar      San Antonio          5  40.841944     0.122423          10.513035         0.257408          0.285695          0.327748
+Dallas           Dallas          3  36.268009     0.082718           7.753657         0.213788          0.241736          0.283800
+Davidson        Nashville          4  34.532977     0.115831           9.153519         0.265066          0.296574          0.343669
+Harris          Houston          5  39.015469     0.128154          10.513035         0.269458          0.299069          0.343091
+Miami-Dade            Miami          4  32.489785     0.123116           9.153519         0.281735          0.315225          0.365281
+Orange          Orlando          4  37.781840     0.105871           9.153519         0.242273          0.271072          0.314117
+
+Benchmark Comparison: Any-injury-reported
+All 6 Combined: k=5, E=64.675025062644, Point=0.07730960, Cond_UB95=0.16255169
+Omitted_County Hub_Market_Label  Pooled5_k  Pooled5_E  Point_Ratio  Poisson_Mean_UB95  Cond_UB95_Ratio  Cond_UB975_Ratio  Bonf6_UB95_Ratio
+Bexar      San Antonio          5  59.778925     0.083642          10.513035         0.175865          0.195191          0.223923
+Dallas           Dallas          3  53.083430     0.056515           7.753657         0.146065          0.165160          0.193899
+Davidson        Nashville          4  50.568887     0.079100           9.153519         0.181011          0.202527          0.234688
+Harris          Houston          5  57.106319     0.087556          10.513035         0.184096          0.204326          0.234403
+Miami-Dade            Miami          4  47.543703     0.084133           9.153519         0.192529          0.215414          0.249621
+Orange          Orlando          4  55.293862     0.072341           9.153519         0.165543          0.185221          0.214633
+
+Benchmark Comparison: Any Airbag Deployment
+All 6 Combined: k=3, E=37.382121620900, Point=0.08025227, Cond_UB95=0.20741617
+Omitted_County Hub_Market_Label  Pooled5_k  Pooled5_E  Point_Ratio  Poisson_Mean_UB95  Cond_UB95_Ratio  Cond_UB975_Ratio  Bonf6_UB95_Ratio
+Bexar      San Antonio          3  33.835267     0.088665           7.753657         0.229159          0.259116          0.304205
+Dallas           Dallas          1  28.765900     0.034763           4.743865         0.164913          0.193689          0.238050
+Davidson        Nashville          3  30.188865     0.099374           7.753657         0.256838          0.290414          0.340949
+Harris          Houston          3  32.443699     0.092468           7.753657         0.238988          0.270230          0.317253
+Miami-Dade            Miami          2  28.710594     0.069661           6.295794         0.219285          0.251638          0.300798
+Orange          Orlando          3  32.966284     0.091002           7.753657         0.235200          0.265947          0.312224
+
+=== 2. PRE-SPECIFIED DECISION & BENCHMARK SENSITIVITY ===
+Descriptive claim falsified (any point ratio >= 0.5)? False
+Advancement criterion met (all 6 conditional 95% UBs < 0.5)? True
+Airbag directional reversal? False
+Worst-case Point Ratio: omit Harris (Houston): k=5, E=39.015469227911, Point=0.1281542962, UB95=0.2694581179
+Worst-case Cond 95% UB: omit Miami-Dade (Miami): k=4, E=32.489785340278, Point=0.1231156180, UB95=0.2817352879
+
+Downward Benchmark-Scaling Break-Even Thresholds:
+Omitted_County  Pooled5_k  Pooled5_E  Breakeven_Mult_UB95_0_5  Pct_Cut_UB95_0_5  Breakeven_Mult_Point_0_5  Pct_Cut_Point_0_5
+Bexar          5  40.841944                 0.514816         48.518440                  0.244846          75.515367
+Dallas          3  36.268009                 0.427576         57.242447                  0.165435          83.456495
+Davidson          4  34.532977                 0.530132         46.986795                  0.231663          76.833738
+Harris          5  39.015469                 0.538916         46.108376                  0.256309          74.369141
+Miami-Dade          4  32.489785                 0.563471         43.652942                  0.246231          75.376876
+Orange          4  37.781840                 0.484546         51.545404                  0.211742          78.825807
+
+=== 3. TASK A: CSV2 GRANULARITY, FILTERING & CSV3 RECONCILIATION ===
+CSV2 total rows: 83 | total nulls: 0
+Unique SGO Report IDs: 83 | Versions: ['1']
+Amendments: ['Amendment 3'] | Road Types: {'Surface Street': 82, 'Freeway': 1}
+
+County-by-County CSV2 vs CSV3 Reconciliation:
+State     County  CSV2_Total  Excl_NotInTransport  Excl_Freeway  InTr_Surface  CSV2_Inj_InTr_Surf  CSV3_Inj  Inj_Match  CSV2_Air_InTr_Surf  CSV3_Air  Air_Match Min_YM Max_YM
+Florida Miami-Dade          31                    2             1            28                   1         1       True                   1         1       True 202603 202609
+Florida     Orange           8                    0             0             8                   1         1       True                   0         0       True 202602 202609
+Tennessee   Davidson          12                    1             0            11                   1         1       True                   0         0       True 202602 202609
+Texas      Bexar           4                    0             0             4                   0         0       True                   0         0       True 202603 202604
+Texas     Dallas          14                    0             0            14                   2         2       True                   2         2       True 202603 202609
+Texas     Harris          14                    0             0            14                   0         0       True                   0         0       True 202601 202609
+
+Surface-Street In-Transport (79 Rows) Across 11 Official Crash Types:
+Crash Type            Cyclist  Motorcycle  Pedestrian  Single Vehicle  V2V Backing  V2V F2R  V2V Head-on  V2V Intersection  V2V Lateral  Secondary Crash  All Others  Total
+State     County
+Florida   Miami-Dade        0           0           0               4            5        4            2                 5            4                3           1     28
+Orange            0           0           0               2            0        5            0                 0            0                1           0      8
+Tennessee Davidson          0           0           0               2            2        3            1                 1            1                0           1     11
+Texas     Bexar             0           0           0               0            1        1            0                 1            1                0           0      4
+Dallas            0           0           0               2            2        2            1                 2            2                3           0     14
+Harris            0           0           0               5            1        1            1                 3            2                0           1     14
+
+Independently Derived 5 Injury-Involved Evidence Records:
+SGO Report ID SGO Report Version SGO Amendment Year Month     State     County      Road Type      Crash Type Is NHTSA Reportable In-Transport Is Any-Injury-Reported Is Any Vehicle Airbag Deployment
+30270-16817                  1   Amendment 3     202609 Tennessee   Davidson Surface Street         V2V F2R                             True                   True                            False
+30270-16325                  1   Amendment 3     202608     Texas     Dallas Surface Street Secondary Crash                             True                   True                             True
+30270-16196                  1   Amendment 3     202608     Texas     Dallas Surface Street Secondary Crash                             True                   True                            False
+30270-15830                  1   Amendment 3     202607   Florida Miami-Dade Surface Street Secondary Crash                             True                   True                            False
+30270-15468                  1   Amendment 3     202606   Florida     Orange Surface Street Secondary Crash                             True                   True                            False
+
+Independently Derived 3 Any-Vehicle Airbag Deployment Records:
+SGO Report ID SGO Report Version SGO Amendment Year Month   State     County      Road Type       Crash Type Is NHTSA Reportable In-Transport Is Any-Injury-Reported Is Any Vehicle Airbag Deployment
+30270-16325                  1   Amendment 3     202608   Texas     Dallas Surface Street  Secondary Crash                             True                   True                             True
+30270-15494                  1   Amendment 3     202606 Florida Miami-Dade Surface Street V2V Intersection                             True                  False                             True
+30270-14274                  1   Amendment 3     202603   Texas     Dallas Surface Street          V2V F2R                             True                  False                             True
+
+Excluded Non-Surface or Not-In-Transport Records (4 Rows):
+SGO Report ID SGO Report Version SGO Amendment Year Month     State     County      Road Type  Crash Type Is NHTSA Reportable In-Transport Is Any-Injury-Reported Is Any Vehicle Airbag Deployment
+30270-16548                  1   Amendment 3     202609   Florida Miami-Dade        Freeway  Motorcycle                             True                  False                            False
+30270-15987                  1   Amendment 3     202607   Florida Miami-Dade Surface Street V2V Head-on                            False                  False                            False
+30270-15631                  1   Amendment 3     202606   Florida Miami-Dade Surface Street  All Others                            False                  False                            False
+30270-15392                  1   Amendment 3     202606 Tennessee   Davidson Surface Street V2V Lateral                            False                  False                            False
+
+Houston / Texas, Harris May 2026 (202605) Check:
+SGO Report ID SGO Report Version SGO Amendment Year Month State County      Road Type       Crash Type Is NHTSA Reportable In-Transport Is Any-Injury-Reported Is Any Vehicle Airbag Deployment
+30270-15248                  1   Amendment 3     202605 Texas Harris Surface Street       All Others                             True                  False                            False
+30270-15013                  1   Amendment 3     202605 Texas Harris Surface Street V2V Intersection                             True                  False                            False
+
+Florida, Orange All Records Check:
+SGO Report ID SGO Report Version SGO Amendment Year Month   State County      Road Type      Crash Type Is NHTSA Reportable In-Transport Is Any-Injury-Reported Is Any Vehicle Airbag Deployment
+30270-14201                  1   Amendment 3     202602 Florida Orange Surface Street         V2V F2R                             True                  False                            False
+30270-13976                  1   Amendment 3     202602 Florida Orange Surface Street         V2V F2R                             True                  False                            False
+30270-14441                  1   Amendment 3     202603 Florida Orange Surface Street  Single Vehicle                             True                  False                            False
+30270-14717                  1   Amendment 3     202604 Florida Orange Surface Street         V2V F2R                             True                  False                            False
+30270-14617                  1   Amendment 3     202604 Florida Orange Surface Street         V2V F2R                             True                  False                            False
+30270-15468                  1   Amendment 3     202606 Florida Orange Surface Street Secondary Crash                             True                   True                            False
+30270-15934                  1   Amendment 3     202607 Florida Orange Surface Street  Single Vehicle                             True                  False                            False
+30270-17137                  1   Amendment 3     202609 Florida Orange Surface Street         V2V F2R                             True                  False                            False
