@@ -1,0 +1,19 @@
+Outcome,Benchmark Comparison,County Name,Grouping Type,Conflict Partner Type Group,Waymo Count,Predicted Benchmark Count
+Any Airbag Deployment,Any Airbag Deployment,Bexar,All Crashes,All Crashes,0,3.5468547416797334
+Any Airbag Deployment,Any Airbag Deployment,Dallas,All Crashes,All Crashes,2,8.616221933757938
+Any Airbag Deployment,Any Airbag Deployment,Davidson,All Crashes,All Crashes,0,7.193257031558769
+Any Airbag Deployment,Any Airbag Deployment,Harris,All Crashes,All Crashes,0,4.9384223416734265
+Any Airbag Deployment,Any Airbag Deployment,Miami-Dade,All Crashes,All Crashes,1,8.671527658245948
+Any Airbag Deployment,Any Airbag Deployment,Orange,All Crashes,All Crashes,0,4.4158379139842685
+Any Injury,Any-injury-reported,Bexar,All Crashes,All Crashes,0,4.896100425395609
+Any Injury,Any-injury-reported,Dallas,All Crashes,All Crashes,2,11.591595344027093
+Any Injury,Any-injury-reported,Davidson,All Crashes,All Crashes,1,14.106138067789903
+Any Injury,Any-injury-reported,Harris,All Crashes,All Crashes,0,7.568706095648038
+Any Injury,Any-injury-reported,Miami-Dade,All Crashes,All Crashes,1,17.131322227750736
+Any Injury,Any-injury-reported,Orange,All Crashes,All Crashes,1,9.381162902032377
+Any Injury,"Any-injury-reported (Observed, Dynamic)",Bexar,All Crashes,All Crashes,0,3.344061173573001
+Any Injury,"Any-injury-reported (Observed, Dynamic)",Dallas,All Crashes,All Crashes,2,7.917996043555662
+Any Injury,"Any-injury-reported (Observed, Dynamic)",Davidson,All Crashes,All Crashes,1,9.653027795289182
+Any Injury,"Any-injury-reported (Observed, Dynamic)",Harris,All Crashes,All Crashes,0,5.170535775424841
+Any Injury,"Any-injury-reported (Observed, Dynamic)",Miami-Dade,All Crashes,All Crashes,1,11.696219663058018
+Any Injury,"Any-injury-reported (Observed, Dynamic)",Orange,All Crashes,All Crashes,1,6.404164552435446
